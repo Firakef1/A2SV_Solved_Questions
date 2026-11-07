@@ -1,19 +1,17 @@
 class Solution:
     def mySqrt(self, x: int) -> int:
-        
+        low, high = 0, x//2+1
+        ans = 0
+        while low <= high:
+            middle = (low+high)//2
 
-        start, end = 1, x
-        mid = 0
-        while start <= end:
-            mid = (start+end)//2
-
-            val = mid*mid
-
-            if val == x:
-                return mid
-            if val > x:
-                end = mid-1
+            if middle*middle == x:
+                return middle
+            elif middle*middle > x:
+                high = middle-1
+                ans = middle
             else:
-                start = mid+1
+                low = middle +1
         
-        return end
+        return ans-1
+        
