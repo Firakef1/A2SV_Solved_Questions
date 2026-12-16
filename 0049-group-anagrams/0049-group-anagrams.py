@@ -1,7 +1,7 @@
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
         
-        new_dict = {}
+        new_dict: dict[str, int] = {}
 
         for i in range(len(strs)):
             word = tuple(sorted(strs[i]))
